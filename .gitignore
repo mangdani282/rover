@@ -1,0 +1,10 @@
+# Ignore personal VS Code editor settings globally
+.vscode/
+
+# General build artifacts
+build/
+*.log
+
+# Ignore AI tool repos
+.kiro/
+.claude/

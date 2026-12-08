@@ -1,0 +1,10 @@
+Record=TopLevelDocument|FileName=Connectors.SchDoc|SheetNumber=9
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=eFuse.SchDoc|SheetNumber=10
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=IMU.SchDoc|SheetNumber=4
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=MotorController1.SchDoc|SheetNumber=5
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=MotorController2.SchDoc|SheetNumber=6
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=nRF.SchDoc|SheetNumber=8
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=Power_Buck_Protection.SchDoc|SheetNumber=7
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=Status_LEDs.SchDoc|SheetNumber=2
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=STM32G4.SchDoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=Connectors.SchDoc|FileName=TODO.SchDoc|SheetNumber=3
