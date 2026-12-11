@@ -77,11 +77,11 @@ IN/IN (dual-PWM) mode: each motor uses **two** PWM channels. Forward = PWM on IN
 
 ### Shared-data handoffs (lock-free)
 - **IMU sample → PID:** IMU task double-buffers and publishes by an atomic pointer swap (`std::atomic<T*>`, release on publish / acquire on read). PID ISR reads the pointer once per tick → always a complete snapshot, never torn. No mutex (ISR cannot block).
-- **Wheel targets → PID:** same atomic-publish pattern from the comms/mixing path. Omni mixing location (per-tick in ISR vs computed once per command in a task) is undecided.
+- **Wheel targets → PID:** same atomic-publish pattern from the comms/mixing path. The nRF sends 3-axis operator intent (vx, vy, w); the comms/mixing task does the omni mixing into 4 wheel targets once per command and publishes them — not per-tick in the ISR (ADR-015).
 - **Encoders → PID:** read directly in the ISR (`TIMx->CNT`), zero CPU cost, no sharing issue.
 
 ### Reception path
-UART RX is DMA circular into a ring buffer (no per-byte CPU). The USART IDLE-line interrupt marks the end of a received burst; it is enabled in firmware (`__HAL_UART_ENABLE_IT(&huart4, UART_IT_IDLE)`), not via CubeMX. Message boundaries are recovered by a framing protocol over the raw byte stream (UART has no message concept). Wire protocol is not yet designed — see DECISIONS ADR-010 and the task list.
+UART RX is DMA circular into a ring buffer (no per-byte CPU). The USART IDLE-line interrupt marks the end of a received burst; it is enabled in firmware (`__HAL_UART_ENABLE_IT(&huart4, UART_IT_IDLE)`), not via CubeMX. Message boundaries are recovered by a framing protocol over the raw byte stream (UART has no message concept). The nRF→STM32 command frame is a fixed 5 bytes — `[SYNC=0xAA][vx][vy][w][CRC8]`, CRC-8/SAE-J1850 over bytes [0..3] — defined and implemented in `shared/protocol.{h,c}` (ADR-010, ADR-015).
 
 ## Critical Timing & Concurrency Rules
 
