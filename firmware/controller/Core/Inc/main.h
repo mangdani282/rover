@@ -59,6 +59,9 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define BLE_Conn_nRF_Pin GPIO_PIN_13
+#define BLE_Conn_nRF_GPIO_Port GPIOC
+#define BLE_Conn_nRF_EXTI_IRQn EXTI15_10_IRQn
 #define M1_IN1_Pin GPIO_PIN_0
 #define M1_IN1_GPIO_Port GPIOC
 #define M1_IN2_Pin GPIO_PIN_1
@@ -103,9 +106,6 @@ void Error_Handler(void);
 #define nFAULT3_EXTI_IRQn EXTI15_10_IRQn
 #define Batt_monitor_Pin GPIO_PIN_12
 #define Batt_monitor_GPIO_Port GPIOB
-#define nFAULT4_Pin GPIO_PIN_13
-#define nFAULT4_GPIO_Port GPIOB
-#define nFAULT4_EXTI_IRQn EXTI15_10_IRQn
 #define nSLEEP3_Pin GPIO_PIN_14
 #define nSLEEP3_GPIO_Port GPIOB
 #define nSLEEP4_Pin GPIO_PIN_15

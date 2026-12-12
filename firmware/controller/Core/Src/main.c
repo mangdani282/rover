@@ -850,8 +850,8 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
@@ -864,6 +864,12 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, nSLEEP2_Pin|nSLEEP3_Pin|nSLEEP4_Pin|Orange_Pin
                           |Blue_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : BLE_Conn_nRF_Pin nFAULT1_Pin */
+  GPIO_InitStruct.Pin = BLE_Conn_nRF_Pin|nFAULT1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pins : Red_Pin Green_Pin CS_Pin Yellow_Pin */
   GPIO_InitStruct.Pin = Red_Pin|Green_Pin|CS_Pin|Yellow_Pin;
@@ -878,12 +884,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(nSLEEP1_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : nFAULT1_Pin */
-  GPIO_InitStruct.Pin = nFAULT1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(nFAULT1_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : nSLEEP2_Pin nSLEEP3_Pin nSLEEP4_Pin Orange_Pin
                            Blue_Pin */
@@ -900,8 +900,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : nFAULT2_Pin nFAULT3_Pin nFAULT4_Pin */
-  GPIO_InitStruct.Pin = nFAULT2_Pin|nFAULT3_Pin|nFAULT4_Pin;
+  /*Configure GPIO pins : nFAULT2_Pin nFAULT3_Pin */
+  GPIO_InitStruct.Pin = nFAULT2_Pin|nFAULT3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
